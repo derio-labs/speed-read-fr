@@ -1,0 +1,16 @@
+fr_schema: 1
+base: 839b6e26fd27f27574e480a285888daa90c849b8
+heads:
+- d1a53878fcd48ff1759a8f010e125ca92915b677
+formerly:
+  features:
+  - stable-reader-dock
+  - debug-stable-reader-dock
+  spec: stable-reader-dock
+  debug:
+    stable-reader-dock: stable-reader-dock
+  merge_records:
+  - base: d1a53878fcd48ff1759a8f010e125ca92915b677
+    heads:
+    - 9b443f0355d66d226968309eb909f283a89e7416
+    merged: 9b443f0355d66d226968309eb909f283a89e7416
