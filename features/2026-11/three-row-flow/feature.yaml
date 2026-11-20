@@ -1,0 +1,20 @@
+fr_schema: 1
+branch: feat/three-row-flow
+base: b7fad8b5fe7273e0d4dbae902237fc89a3c901c2
+heads:
+- a88f0b04919b7a2399470a204f9c3e192d893162
+formerly:
+  features:
+  - feat__three-row-flow
+  - 2026-11-20-three-row-flow
+  spec: 2026-11-20-three-row-flow
+  plans:
+    three-row-flow: 2026-11-20-three-row-flow
+  runs:
+    three-row-flow: 2026-11-19-feat-three-row-flow
+  acceptance_merged: ec592f5371615a50cd498d93774f3a7b2c00e728
+  merge_records:
+  - base: a88f0b04919b7a2399470a204f9c3e192d893162
+    heads:
+    - ec592f5371615a50cd498d93774f3a7b2c00e728
+    merged: ec592f5371615a50cd498d93774f3a7b2c00e728
