@@ -1,0 +1,9 @@
+fr_schema: 1
+base: b7fad8b5fe7273e0d4dbae902237fc89a3c901c2
+heads:
+- a88f0b04919b7a2399470a204f9c3e192d893162
+formerly:
+  features:
+  - debug-math-scroll-edge
+  debug:
+    math-scroll-edge: math-scroll-edge
