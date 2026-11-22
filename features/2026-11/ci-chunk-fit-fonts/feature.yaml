@@ -1,0 +1,9 @@
+fr_schema: 1
+base: c64c7be45347428cd8b8666a14f3d2d5d4de9a14
+heads:
+- 1af2e371ce5495d2c0641b72dfe7bde0a493fac4
+formerly:
+  features:
+  - debug-2026-11-21-ci-chunk-fit-fonts
+  debug:
+    ci-chunk-fit-fonts: 2026-11-21-ci-chunk-fit-fonts
