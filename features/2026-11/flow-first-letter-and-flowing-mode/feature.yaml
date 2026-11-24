@@ -1,0 +1,20 @@
+fr_schema: 1
+branch: feat/flow-first-letter-and-flowing-mode
+base: 4a449ef27b94471aef0ff545b15becb5845bf7a2
+heads:
+- 0f327b47597f546750676b6274aef772bf45db2d
+formerly:
+  features:
+  - feat__flow-first-letter-and-flowing-mode
+  - 2026-11-22-flow-first-letter-and-flowing
+  spec: 2026-11-22-flow-first-letter-and-flowing
+  plans:
+    flow-first-letter-and-flowing: 2026-11-22-flow-first-letter-and-flowing
+  runs:
+    flow-first-letter-and-flowing-mode: 2026-11-22-feat-flow-first-letter-and-flowing-mode
+  acceptance_merged: a3c486bfb2a9b40683904339f6d01b62864e8286
+  merge_records:
+  - base: 1af2e371ce5495d2c0641b72dfe7bde0a493fac4
+    heads:
+    - a3c486bfb2a9b40683904339f6d01b62864e8286
+    merged: a3c486bfb2a9b40683904339f6d01b62864e8286
