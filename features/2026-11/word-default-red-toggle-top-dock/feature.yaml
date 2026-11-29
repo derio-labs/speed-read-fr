@@ -1,0 +1,20 @@
+fr_schema: 1
+branch: feat/word-default-red-toggle-top-dock
+base: 6795875cb158a7a8d4d37158343d8e18a41d39d3
+heads:
+- 52f2528b76ce1e6182e7d3bf77fe739188d44554
+formerly:
+  features:
+  - feat__word-default-red-toggle-top-dock
+  - 2026-11-26-word-default-red-toggle-top-dock
+  spec: 2026-11-26-word-default-red-toggle-top-dock
+  plans:
+    word-default-red-toggle-top-dock: 2026-11-26-word-default-red-toggle-top-dock
+  runs:
+    word-default-red-toggle-top-dock: 2026-11-26-feat-word-default-red-toggle-top-dock
+  acceptance_merged: 6795875cb158a7a8d4d37158343d8e18a41d39d3
+  merge_records:
+  - base: ace6b938261561cc08e0f17e61fbdf2542fa0d1e
+    heads:
+    - 6795875cb158a7a8d4d37158343d8e18a41d39d3
+    merged: 6795875cb158a7a8d4d37158343d8e18a41d39d3
