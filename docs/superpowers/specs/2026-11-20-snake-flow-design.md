@@ -1,3 +1,6 @@
+---
+fr_schema: 2
+---
 # Snake flow reading mode: design
 
 Run: `2026-11-20-feat-snake-flow`. Supersedes the display half of `2026-11-20-three-row-flow` (its
@@ -27,18 +30,20 @@ chunk cap is lifted again.
 
 ## Requirements
 
-R1. In flow mode the reader shows three full rows of one continuous text ribbon; read left to right, top to bottom, the rows are consecutive running text, with the text just read on the top row and the text to come on the bottom row.
-R2. Flow mode advances one word per step at the configured speed; each step shifts the ribbon left by one word, with text leaving the left end of a row continuing at the right end of the row above, so the current word is always at the centre of the middle row.
-R3. The current word's middle letter — among its letters and digits, the one at index floor((n − 1) / 2) of n, or the middle character when it has none — sits exactly on a fixed target at the horizontal centre of the middle row; that letter is red and not bold.
-R4. The target is drawn as a red brace above and a red brace below the current word, spanning the word's full width, always visible and never covered by the text.
-R5. Between words the ribbon glides to the next word in a short ease of min(100 ms, a third of one word's time at the set speed) and then holds still; with reduced motion requested it moves without the glide.
-R6. Turning the position dial or the mouse wheel moves the ribbon forward or backward word by word with the same glide, and playback resumes from the reached word.
-R7. In flow mode the reading window is much wider than in chunk mode: about min(1200px, viewport − 64px) in the browser overlay and the full panel width in the browser dock and VS Code.
-R8. An inline code or math token of at most 20 characters flows through the ribbon like a word, set in monospace on a subtle background, and stays on the target for max(1, ceil(length / 8)) word-times.
-R9. An inline code or math token longer than 20 characters appears in the ribbon as a short numbered chip and in full in the section's exhibits panel, each such token its own exhibit, following the code (or math) exhibit setting: on stop or dwell the ribbon stays on screen with the chip on the target while the prompt shows beside it.
-R10. Chapter cards, title cards, block-exhibit stops and dwells, whole-list cards and the end card keep their current behaviour in flow mode; the ribbon resumes after them.
-R11. In every reader that uses the bottom stage (browser overlay, browser dock, VS Code panel) the words-per-chunk setting again goes up to 10 and the characters-per-chunk setting up to 80, the characters limit capped by how many characters fit the chunk stage; a chunk wider than the stage shrinks and then wraps inside it, and is never cut off.
-R12. With speech on, the ribbon follows the spoken word, using the estimated word boundaries the bottom-stage hosts already produce; on a reader with neither real nor estimated boundaries it holds at the spoken sentence's first word with the target hidden.
+| ID | Requirement |
+|----|-------------|
+| R1 | In flow mode the reader shows three full rows of one continuous text ribbon; read left to right, top to bottom, the rows are consecutive running text, with the text just read on the top row and the text to come on the bottom row. |
+| R2 | Flow mode advances one word per step at the configured speed; each step shifts the ribbon left by one word, with text leaving the left end of a row continuing at the right end of the row above, so the current word is always at the centre of the middle row. |
+| R3 | The current word's middle letter — among its letters and digits, the one at index floor((n − 1) / 2) of n, or the middle character when it has none — sits exactly on a fixed target at the horizontal centre of the middle row; that letter is red and not bold. |
+| R4 | The target is drawn as a red brace above and a red brace below the current word, spanning the word's full width, always visible and never covered by the text. |
+| R5 | Between words the ribbon glides to the next word in a short ease of min(100 ms, a third of one word's time at the set speed) and then holds still; with reduced motion requested it moves without the glide. |
+| R6 | Turning the position dial or the mouse wheel moves the ribbon forward or backward word by word with the same glide, and playback resumes from the reached word. |
+| R7 | In flow mode the reading window is much wider than in chunk mode: about min(1200px, viewport − 64px) in the browser overlay and the full panel width in the browser dock and VS Code. |
+| R8 | An inline code or math token of at most 20 characters flows through the ribbon like a word, set in monospace on a subtle background, and stays on the target for max(1, ceil(length / 8)) word-times. |
+| R9 | An inline code or math token longer than 20 characters appears in the ribbon as a short numbered chip and in full in the section's exhibits panel, each such token its own exhibit, following the code (or math) exhibit setting: on stop or dwell the ribbon stays on screen with the chip on the target while the prompt shows beside it. |
+| R10 | Chapter cards, title cards, block-exhibit stops and dwells, whole-list cards and the end card keep their current behaviour in flow mode; the ribbon resumes after them. |
+| R11 | In every reader that uses the bottom stage (browser overlay, browser dock, VS Code panel) the words-per-chunk setting again goes up to 10 and the characters-per-chunk setting up to 80, the characters limit capped by how many characters fit the chunk stage; a chunk wider than the stage shrinks and then wraps inside it, and is never cut off. |
+| R12 | With speech on, the ribbon follows the spoken word, using the estimated word boundaries the bottom-stage hosts already produce; on a reader with neither real nor estimated boundaries it holds at the spoken sentence's first word with the target hidden. |
 
 ## Design
 
