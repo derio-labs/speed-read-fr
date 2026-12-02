@@ -1,0 +1,9 @@
+fr_schema: 1
+base: 52f2528b76ce1e6182e7d3bf77fe739188d44554
+heads:
+- 030137c8d986af22d9013a1dd384b1c1257b868f
+formerly:
+  features:
+  - debug-2026-11-27-dock-stage-fixed-height
+  debug:
+    dock-stage-fixed-height: 2026-11-27-dock-stage-fixed-height
