@@ -1,3 +1,6 @@
+---
+fr_schema: 2
+---
 # Structure-aware speed reader: design
 
 Source brief: `docs/brief.md`. Run: `2026-11-17-claude-exciting-cori-4x7e21`.
@@ -28,35 +31,37 @@ and a VS Code extension. Everything works offline; every library is bundled.
 
 ## Requirements
 
-R1. A shared reader core (document model, structure extraction, pacing engine, player, UI) has no dependency on any extension API and is used unchanged by all three hosts.
-R2. Nothing makes a network request at run time: every library, font and style is bundled in the packaged extension.
-R3. Structure extraction turns a rendered DOM subtree into sections (split at headings) holding typed blocks: prose, list, code, table, math, image, diagram.
-R4. Prose is streamed in chunks; a chunk ends at the word limit, the character limit or the sentence end, whichever comes first; chunks ending in a comma-class mark, ending a sentence, or holding long words are shown longer.
-R5. A list is read item by item with an `item i/n` counter and a short pause between items; nested items are shown indented; a list whose items are all short is shown whole for a dwell instead of streamed.
-R6. Code, tables and display math are never streamed: per type the reader stops with a prompt naming the type and its size, skips it, or dwells N seconds (default: stop).
-R7. Images and diagrams are shown in the exhibit pane for a dwell, then playback continues.
-R8. A heading at a stop level (default H1 and H2, configurable) stops playback on a chapter card with title, length, estimated time and a contents summary; Space continues.
-R9. After every stop or pause the speed ramps from a reduced rate back to the set speed over the next few chunks.
-R10. The reader shows three zones: an outline rail (headings, current one highlighted, per-section progress and estimated time, click to jump), a stage (chunk with optimal-recognition-point highlight, the current sentence faded below it), and an exhibit pane that reveals each non-prose block of the current section when playback reaches it and keeps passed ones visible; the pane sits right, or below the stage when the reader is narrow.
-R11. Keys: Space play/pause and continue, Left/Right previous/next sentence, Up/Down speed, N/P next/previous section, Tab toggles normal reading at the current position, E expands the current exhibit, Esc closes.
-R12. Settings: speed in WPM, words per chunk, maximum characters per chunk, heading levels that stop, behaviour per type for code, tables and math (stop, skip, or dwell with seconds), image dwell seconds, display mode, and text-to-speech; defaults are 300 WPM, 3 words, 20 characters, stop levels H1 and H2, stop for code, tables and math, 5 seconds when one of those is set to dwell, 3 seconds for images and diagrams (one shared setting), overlay display, text-to-speech off; settings persist per host.
-R13. Browser entry points: the toolbar button reads the selection, else the main content; context-menu items "Speed read selection" and "Speed read from here"; the shortcut Alt+Shift+R does what the toolbar button does.
-R14. Browser hover mode: while Alt is held the block under the pointer is outlined, and a click reads from that block to the end of its container; without Alt nothing is outlined or intercepted.
-R15. On claude.ai, ChatGPT and Gemini the container is one assistant reply; on any other site, and when no reply matches, the container is the page's main content (not navigation, sidebars or footers), found by a generic heuristic.
-R16. Browser exhibits and the normal-reading view are clones of the page's rendered DOM to which the page's stylesheet rules still apply, so rendered math, highlighted code and diagrams keep their appearance; the reader's own interface is not affected by page styles. Known limits (section 7) are listed in the README.
-R17. The browser reader opens by default as three floating cards (outline, stage, exhibits) over the page, which stays visible but faded, with the block being read at full strength, and scrolls to keep that block in view above the stage; a setting docks the reader as a side panel beside the page instead, and the dock moves page elements fixed to the right edge out from under it.
-R18. The Chrome build and the Firefox build come from one source tree with one manifest each, both Manifest V3.
-R19. VS Code entry points: commands to read the file, the selection, and from the cursor; a CodeLens "▶ Read section" above each Markdown heading; a hover on Markdown headings and paragraphs with a "▶ Speed read from here" link.
-R20. The VS Code reader is a webview panel beside the editor that renders Markdown with bundled markdown-it, KaTeX and Mermaid, including `$…$`, `$$…$$`, `\(…\)` and `\[…\]` math and `mermaid` fenced blocks.
-R21. In VS Code the editor cursor follows the reading position at block granularity: it sits on the first source line of the paragraph, list item, heading or exhibit being read, and stays there when the reader is paused or closed.
-R22. Text-to-speech uses the Web Speech API; while it speaks, the displayed chunk follows the speech word boundaries; only locally installed voices are selected by default, each voice is marked local or network, and the UI states that offline speech needs a local voice.
-R23. The README has installation and usage instructions for Chrome, Firefox and VS Code, the keys, the settings, and the known limits.
-R24. Automated tests are written test-first and cover the core, the DOM extraction, the UI, the browser extension loaded in Chromium, and the VS Code extension's providers and webview.
-R25. CI runs the tests and the build on every pull request and on pushes to main, and uploads the Chrome package, the Firefox package and the VS Code `.vsix`.
-R26. The repository and every package carry the MIT license.
-R27. A position dial moves the reading position in both directions: a strip under the stage that can be dragged, and the mouse wheel, turn it; a slow turn moves one chunk at a time, faster turns accelerate up to fourteen-fold, and it coasts briefly when released; playback pauses while it turns and resumes afterwards if it was playing.
-R28. When the reader is narrow the exhibit card sits above the stage and takes the height its content needs, up to the room available; the stage moves down to make room and returns when the card empties, both as smooth movements. An expanded exhibit uses the full width of the reader.
-R29. How faded the page is behind the floating reader is a setting (default 32 % strength).
+| ID | Requirement |
+|----|-------------|
+| R1 | A shared reader core (document model, structure extraction, pacing engine, player, UI) has no dependency on any extension API and is used unchanged by all three hosts. |
+| R2 | Nothing makes a network request at run time: every library, font and style is bundled in the packaged extension. |
+| R3 | Structure extraction turns a rendered DOM subtree into sections (split at headings) holding typed blocks: prose, list, code, table, math, image, diagram. |
+| R4 | Prose is streamed in chunks; a chunk ends at the word limit, the character limit or the sentence end, whichever comes first; chunks ending in a comma-class mark, ending a sentence, or holding long words are shown longer. |
+| R5 | A list is read item by item with an `item i/n` counter and a short pause between items; nested items are shown indented; a list whose items are all short is shown whole for a dwell instead of streamed. |
+| R6 | Code, tables and display math are never streamed: per type the reader stops with a prompt naming the type and its size, skips it, or dwells N seconds (default: stop). |
+| R7 | Images and diagrams are shown in the exhibit pane for a dwell, then playback continues. |
+| R8 | A heading at a stop level (default H1 and H2, configurable) stops playback on a chapter card with title, length, estimated time and a contents summary; Space continues. |
+| R9 | After every stop or pause the speed ramps from a reduced rate back to the set speed over the next few chunks. |
+| R10 | The reader shows three zones: an outline rail (headings, current one highlighted, per-section progress and estimated time, click to jump), a stage (chunk with optimal-recognition-point highlight, the current sentence faded below it), and an exhibit pane that reveals each non-prose block of the current section when playback reaches it and keeps passed ones visible; the pane sits right, or below the stage when the reader is narrow. |
+| R11 | Keys: Space play/pause and continue, Left/Right previous/next sentence, Up/Down speed, N/P next/previous section, Tab toggles normal reading at the current position, E expands the current exhibit, Esc closes. |
+| R12 | Settings: speed in WPM, words per chunk, maximum characters per chunk, heading levels that stop, behaviour per type for code, tables and math (stop, skip, or dwell with seconds), image dwell seconds, display mode, and text-to-speech; defaults are 300 WPM, 3 words, 20 characters, stop levels H1 and H2, stop for code, tables and math, 5 seconds when one of those is set to dwell, 3 seconds for images and diagrams (one shared setting), overlay display, text-to-speech off; settings persist per host. |
+| R13 | Browser entry points: the toolbar button reads the selection, else the main content; context-menu items "Speed read selection" and "Speed read from here"; the shortcut Alt+Shift+R does what the toolbar button does. |
+| R14 | Browser hover mode: while Alt is held the block under the pointer is outlined, and a click reads from that block to the end of its container; without Alt nothing is outlined or intercepted. |
+| R15 | On claude.ai, ChatGPT and Gemini the container is one assistant reply; on any other site, and when no reply matches, the container is the page's main content (not navigation, sidebars or footers), found by a generic heuristic. |
+| R16 | Browser exhibits and the normal-reading view are clones of the page's rendered DOM to which the page's stylesheet rules still apply, so rendered math, highlighted code and diagrams keep their appearance; the reader's own interface is not affected by page styles. Known limits (section 7) are listed in the README. |
+| R17 | The browser reader opens by default as three floating cards (outline, stage, exhibits) over the page, which stays visible but faded, with the block being read at full strength, and scrolls to keep that block in view above the stage; a setting docks the reader as a side panel beside the page instead, and the dock moves page elements fixed to the right edge out from under it. |
+| R18 | The Chrome build and the Firefox build come from one source tree with one manifest each, both Manifest V3. |
+| R19 | VS Code entry points: commands to read the file, the selection, and from the cursor; a CodeLens "▶ Read section" above each Markdown heading; a hover on Markdown headings and paragraphs with a "▶ Speed read from here" link. |
+| R20 | The VS Code reader is a webview panel beside the editor that renders Markdown with bundled markdown-it, KaTeX and Mermaid, including `$…$`, `$$…$$`, `\(…\)` and `\[…\]` math and `mermaid` fenced blocks. |
+| R21 | In VS Code the editor cursor follows the reading position at block granularity: it sits on the first source line of the paragraph, list item, heading or exhibit being read, and stays there when the reader is paused or closed. |
+| R22 | Text-to-speech uses the Web Speech API; while it speaks, the displayed chunk follows the speech word boundaries; only locally installed voices are selected by default, each voice is marked local or network, and the UI states that offline speech needs a local voice. |
+| R23 | The README has installation and usage instructions for Chrome, Firefox and VS Code, the keys, the settings, and the known limits. |
+| R24 | Automated tests are written test-first and cover the core, the DOM extraction, the UI, the browser extension loaded in Chromium, and the VS Code extension's providers and webview. |
+| R25 | CI runs the tests and the build on every pull request and on pushes to main, and uploads the Chrome package, the Firefox package and the VS Code `.vsix`. |
+| R26 | The repository and every package carry the MIT license. |
+| R27 | A position dial moves the reading position in both directions: a strip under the stage that can be dragged, and the mouse wheel, turn it; a slow turn moves one chunk at a time, faster turns accelerate up to fourteen-fold, and it coasts briefly when released; playback pauses while it turns and resumes afterwards if it was playing. |
+| R28 | When the reader is narrow the exhibit card sits above the stage and takes the height its content needs, up to the room available; the stage moves down to make room and returns when the card empties, both as smooth movements. An expanded exhibit uses the full width of the reader. |
+| R29 | How faded the page is behind the floating reader is a setting (default 32 % strength). |
 
 ## Design
 

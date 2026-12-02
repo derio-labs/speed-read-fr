@@ -1,4 +1,4 @@
-schema_version: 2
+schema_version: 3
 profiles:
   dev:
     purpose: 'Node 22 development and CI: npm ci; npm run typecheck; npm test; npx
