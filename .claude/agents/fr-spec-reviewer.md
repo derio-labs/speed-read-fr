@@ -11,7 +11,7 @@ description: >
   NOT a general-purpose reviewer and NOT for code review — `review-phase` owns
   that.
 tools: Read, Grep, Glob
-fr_artifact_version: 7
+fr_artifact_version: 11
 ---
 
 # fr-spec-reviewer
@@ -31,7 +31,7 @@ stopped being a reviewer.
 - the **workspace** path — the fr-isolation worktree the spec lives in; every
   path you read is under it;
 - the **spec** path;
-- the **spec journal** path (`docs/superpowers/journals/specs/<slug>.md`) — its
+- the **spec journal** path (`$FR_SPEC_JOURNALS_DIR/<slug>.md`; `fr settings paths --shell` prints it) — its
   `decision` entries are the operator's answers from the brainstorm Q&A;
 - the repo's **settings** — `fr settings show --json`'s output, read from the
   default branch (absent: every key at its default).
@@ -42,7 +42,7 @@ probably not in the workspace you were meant for.
 No step record is an input (gh#699). The brainstorm step's record was applied
 to the spec journal and deleted when `brainstorm` resolved — its answers are
 the journal's `decision` entries — and this step's own record is the YAML you
-return. A missing file under `docs/superpowers/runs/<run-id>.records/` is
+return. A missing file under `$FR_RUNS_DIR/<run-id>.records/` is
 expected, never a finding.
 
 ## What you check — four things, in this order
@@ -61,6 +61,14 @@ expected, never a finding.
    nothing the design promises is missing from the Test Plan. The Test Plan's
    heading is exactly `## Test Plan`: a numbered or suffixed one (`## 6. Test
    Plan (post-merge)`) is a finding, because fr reads no Test Plan from it.
+
+   A command someone must run after merge, written in any section but the Test
+   Plan and `## Verification` (a `## Rollout`, `## After merge` or `## Deploy`
+   section, say), is an in-scope finding: cite the section and say the step
+   belongs in the plan's `ops.yaml` (or in the driver, when it changes only the
+   driver's own state). Nothing tracks such prose. `brainstorm`, spec-review
+   and `deliver` refuse it only under a heading that names a rollout, after-merge,
+   post-merge, deploy or operator step; under any other heading only you catch it.
 4. **Design shape.** The spec's `## Design shape` is a picture of the change
    (a file tree, a diff or a sequence), and a picture is a claim. Check it against the
    codebase: every file, function or module it names exists, cite it as
@@ -150,7 +158,21 @@ clean review returns the `review` entry alone, with a non-empty `verified`.
 
 **Suggested lenses.** You write nothing, so you cannot add a lens. When the spec
 gives you a reason to want the whole feature examined under a concern (`fr lenses
-list` shows the set; shipped: `security`, `tests`, `errors`, `simplicity`), end your
-return with `suggested lenses:` and one line per lens, `<id> — <why, one line>`; the
-orchestrator records each as a `lens` journal entry. Never put a lens's instruction
-text in a finding.
+list` shows the set; shipped: `security`, `tests`, `errors`, `simplicity`), add
+`suggested lenses:` after the YAML and one line per lens, `<id> — <why, one line>`;
+the orchestrator records each as a `lens` journal entry. Never put a lens's
+instruction text in a finding.
+
+**The findings block, last.** After the YAML (and any suggested lenses), your
+return must END with a fenced `review-findings` block: one line per finding,
+`s<k> | in|out | <one-line summary>`, with the same ids and tags as the YAML, or
+the single line `none` when you raised nothing. Number on from the spec journal: k
+continues after the highest `s<k>` already there (k from 1 when it has none), because
+an earlier review's ids are taken and fr matches only findings journaled since this
+review opened. fr reads this block from your
+return when the step resolves, and refuses the resolve while any id in it is
+missing from the spec journal, or journaled there with another tag:
+
+```review-findings
+s1 | in | <one-line summary>
+```
