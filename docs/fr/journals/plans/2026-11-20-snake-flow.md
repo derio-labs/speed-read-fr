@@ -1,4 +1,4 @@
-<!-- fr:journal-schema=5 -->
+<!-- fr:journal-schema=6 -->
 # Journal: 2026-11-20-snake-flow
 
 <!-- fr:journal kind=decision scope=plan id=p1-push-skipped created=2026-11-21T12:12:25+00:00 phase=1 -->

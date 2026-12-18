@@ -1,4 +1,4 @@
-<!-- fr:journal-schema=5 -->
+<!-- fr:journal-schema=6 -->
 # Journal: 2026-11-17-structure-aware-speed-reader
 
 <!-- fr:journal kind=decision scope=plan id=p1-heading-step-position created=2026-11-17T15:43:15+00:00 phase=1 -->

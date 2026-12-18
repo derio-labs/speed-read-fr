@@ -1,4 +1,4 @@
-<!-- fr:journal-schema=5 -->
+<!-- fr:journal-schema=6 -->
 # Journal: 2026-11-17-structure-aware-speed-reader
 
 <!-- fr:journal kind=discovery scope=spec id=operator-brief created=2026-11-17T15:16:30+00:00 input=true -->
