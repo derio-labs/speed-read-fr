@@ -1,0 +1,20 @@
+fr_schema: 1
+branch: feat/snake-flow
+base: 56bbc84adff5d04d99bb99aeae52f2b92de44f0d
+heads:
+- 3aebef2b1b44f4c80ea8a95a7c38380c2127b6a6
+formerly:
+  features:
+  - feat__snake-flow
+  - 2026-11-20-snake-flow
+  spec: 2026-11-20-snake-flow
+  plans:
+    snake-flow: 2026-11-20-snake-flow
+  runs:
+    snake-flow: 2026-11-20-feat-snake-flow
+  acceptance_merged: 2f4a517fdd99d1197aa943112f2e4944a55d1e06
+  merge_records:
+  - base: ec592f5371615a50cd498d93774f3a7b2c00e728
+    heads:
+    - 2f4a517fdd99d1197aa943112f2e4944a55d1e06
+    merged: 2f4a517fdd99d1197aa943112f2e4944a55d1e06
