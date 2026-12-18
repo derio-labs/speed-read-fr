@@ -1,4 +1,4 @@
-<!-- fr:journal-schema=5 -->
+<!-- fr:journal-schema=6 -->
 # Journal: 2026-11-20-snake-flow
 
 <!-- fr:journal kind=discovery scope=spec id=900e6fa5f411 created=2026-11-20T12:44:43+00:00 input=true -->
