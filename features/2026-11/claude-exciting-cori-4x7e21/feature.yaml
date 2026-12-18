@@ -1,0 +1,20 @@
+fr_schema: 1
+branch: claude/exciting-cori-4x7e21
+base: 56bbc84adff5d04d99bb99aeae52f2b92de44f0d
+heads:
+- 3aebef2b1b44f4c80ea8a95a7c38380c2127b6a6
+formerly:
+  features:
+  - claude__exciting-cori-4x7e21
+  - 2026-11-17-structure-aware-speed-reader
+  spec: 2026-11-17-structure-aware-speed-reader
+  plans:
+    structure-aware-speed-reader: 2026-11-17-structure-aware-speed-reader
+  runs:
+    claude-exciting-cori-4x7e21: 2026-11-17-claude-exciting-cori-4x7e21
+  acceptance_merged: 7d281c57f8c989e773d03372c0359956a7211f19
+  merge_records:
+  - base: 36ce10b548c248e1858248e3c9893a8aafd977e1
+    heads:
+    - 7d281c57f8c989e773d03372c0359956a7211f19
+    merged: 7d281c57f8c989e773d03372c0359956a7211f19
