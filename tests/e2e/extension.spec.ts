@@ -536,9 +536,10 @@ test('the packaged build has a closed shadow root and no test hook', async () =>
     await expect.poll(() => page.evaluate(() => scrollY), { timeout: 20_000 }).toBeGreaterThan(before + marks.gap * 0.8);
     await page.keyboard.press('Space');
     // The settings survive a reload: the reader opened again starts at 325 WPM, so ArrowUp stores 350.
+    // The first paragraph is hovered from the top. Without `manual` the browser restores the scroll offset the
+    // follow left, sometimes only after a scrollTo(0, 0) here, and the paragraph ends up off screen.
+    await page.evaluate(() => (history.scrollRestoration = 'manual'));
     await page.reload();
-    // The reload restores the scroll offset the follow left; the first paragraph is hovered from the top.
-    await page.evaluate(() => scrollTo(0, 0));
     const again = page.locator('#content > p').first();
     const againBox = (await again.boundingBox())!;
     await page.mouse.move(againBox.x + 20, againBox.y + 8);
