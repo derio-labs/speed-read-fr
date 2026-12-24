@@ -170,9 +170,9 @@ describe('CI workflow (R25)', () => {
     expect(ci).toMatch(/^concurrency:\s*\n\s+group:\s*ci-\$\{\{ github\.ref \}\}\s*\n\s+cancel-in-progress:\s*true\s*$/m);
   });
 
-  it('runs on pull requests and on pushes to main', () => {
+  it('runs on pull requests and on pushes to main and the merge queue branches', () => {
     expect(ci).toMatch(/^on:\s*\n(?:\s+.*\n)*?\s+pull_request:/m);
-    expect(ci).toMatch(/push:\s*\n\s+branches:\s*\[\s*main\s*\]/);
+    expect(ci).toMatch(/push:\s*\n(?:\s*#.*\n)*\s+branches:\s*\[\s*main,\s*'fr-queue\/\*\*'\s*\]/);
   });
 
   it('pins every action to a full commit SHA, with its version in a trailing comment (l-security-r5)', () => {

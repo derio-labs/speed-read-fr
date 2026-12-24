@@ -3,7 +3,8 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    # fr-queue/**: the merge queue tests each combination there before it lands
+    branches: [main, 'fr-queue/**']
 
 permissions:
   contents: read
