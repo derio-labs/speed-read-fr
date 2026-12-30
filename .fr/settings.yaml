@@ -20,7 +20,9 @@
 ## orphan `fr-config` branch (`fr settings init --quiet`), never by this key here.
 ## Stealth is chosen per run and reads <target-dir>/.fr/settings.yaml on the
 ## tracking repo's `<branch>-config`.
-placement: quiet
+## `repo` since the project stopped using super-fr (December 2026): it ends the quiet placement,
+## so fr's edit check and its batch driver leave this repository alone.
+placement: repo
 ##
 ## Policy kinds only: spec, plan, journals and runs have no key.
 #artifacts:
