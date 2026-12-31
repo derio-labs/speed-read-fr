@@ -1,7 +1,7 @@
 # speed-read-fr: product brief
 
-Input for `/fr-goal`. Decisions already taken with the operator are marked **decided**;
-everything else is open for the brainstorm round.
+The brief the first version was built from. Decisions already taken with the operator are marked
+**decided**; everything else was open at that point.
 
 ## Problem
 
